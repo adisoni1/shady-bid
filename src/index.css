@@ -283,16 +283,74 @@ details p { color: var(--mute); margin-bottom: 0; }
 .wallet-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 14px; }
 .wallet-count { color: var(--mute); font: 500 0.85rem var(--mono); }
 .wallet-empty { color: var(--mute); font-size: 0.88rem; text-align: center; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; }
-.wallet-stack { position: relative; transition: height 0.3s; }
+.wallet-stack { position: relative; display: flex; flex-direction: column; max-width: 360px; margin: 0 auto; }
+/* Cards stack like a real wallet: each one tucks under the next, showing its top strip (issuer + name). */
+.wslot { position: relative; }
+.wslot:not(:last-child) { height: 40px; } /* card overflows its slot; the next card covers the rest */
+.wslot:last-child .wcard { box-shadow: 0 10px 24px rgba(11, 15, 16, 0.28), 0 -4px 14px rgba(11, 15, 16, 0.14); }
 .wcard {
-  position: absolute; left: 0; right: 0; height: 96px; border-radius: 12px; padding: 10px 14px;
-  box-shadow: 0 -4px 14px rgba(11, 15, 16, 0.18); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto;
-  transition: top 0.3s;
+  position: relative; aspect-ratio: 1.586; min-height: 150px; border-radius: 13px; padding: 12px 15px 11px;
+  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  box-shadow: 0 -4px 14px rgba(11, 15, 16, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s;
 }
-.wcard-name { font-weight: 600; font-size: 0.86rem; }
-.wcard-net { font: 500 0.74rem var(--mono); letter-spacing: 0.08em; opacity: 0.85; }
-.wcard-chip { grid-column: 1; width: 26px; height: 19px; border-radius: 4px; background: linear-gradient(135deg, #f8e08e, #c9a646); align-self: center; }
-.wcard-num { grid-column: 1 / -1; font: 500 0.78rem var(--mono); letter-spacing: 0.1em; opacity: 0.75; }
+.wslot:hover .wcard { transform: translateY(-6px); }
+.wcard::before, .wcard::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* finishes */
+.wcard.f-metal::after {
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.32) 38%, transparent 52%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, rgba(0,0,0,0.04) 1px 3px);
+  mix-blend-mode: overlay;
+}
+.wcard.f-plastic::after { background: linear-gradient(160deg, rgba(255,255,255,0.18), transparent 45%); }
+.wcard.f-matte::after { background: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1.2px) 0 0 / 3px 3px; }
+/* patterns */
+.wcard.p-brushed::before { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 2px); }
+.wcard.p-lines::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 9px); }
+.wcard.p-waves::before {
+  background:
+    radial-gradient(120% 60% at 110% 120%, transparent 55%, rgba(255,255,255,0.12) 56%, transparent 58%),
+    radial-gradient(120% 60% at 110% 135%, transparent 55%, rgba(255,255,255,0.1) 56%, transparent 58%),
+    radial-gradient(120% 60% at 110% 150%, transparent 55%, rgba(255,255,255,0.08) 56%, transparent 58%);
+}
+.wcard.p-arc::before { background: radial-gradient(circle at 115% -20%, var(--accent) 0 38%, transparent 38.5%); opacity: 0.55; }
+.wcard.p-grid::before {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 14px);
+}
+.wcard.p-dots::before { background: radial-gradient(rgba(255,255,255,0.16) 1.2px, transparent 1.6px) 0 0 / 10px 10px; }
+.wcard.p-stripes::before { background: linear-gradient(180deg, transparent 58%, var(--accent) 58% 66%, transparent 66% 69%, var(--accent) 69% 71%, transparent 71%); opacity: 0.85; }
+.wcard.p-glow::before { background: radial-gradient(70% 90% at 85% 100%, var(--accent), transparent 70%); opacity: 0.7; }
+.wc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; line-height: 1.15; }
+.wc-issuer { font: 700 0.68rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; white-space: nowrap; }
+.wc-name { font-weight: 600; font-size: 0.84rem; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wc-mid { display: flex; align-items: center; gap: 8px; }
+.wc-chip {
+  width: 34px; height: 25px; border-radius: 5px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #f4dc8c, #c8a24a 55%, #e9cf7c);
+  box-shadow: inset 0 0 0 1px rgba(90, 64, 10, 0.35);
+}
+.wc-chip i { position: absolute; background: rgba(90, 64, 10, 0.35); }
+.wc-chip i:nth-child(1) { left: 0; right: 0; top: 8px; height: 1px; }
+.wc-chip i:nth-child(2) { left: 0; right: 0; top: 16px; height: 1px; }
+.wc-chip i:nth-child(3) { top: 0; bottom: 0; left: 15px; width: 1px; }
+.wc-nfc { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+.wc-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.wc-num { font: 500 0.86rem var(--mono); letter-spacing: 0.14em; opacity: 0.9; }
+.wc-holder { font: 500 0.6rem var(--mono); letter-spacing: 0.14em; opacity: 0.7; margin-top: 3px; }
+.net { line-height: 1; }
+.net.visa { font: italic 900 1.15rem/1 system-ui, sans-serif; letter-spacing: -0.02em; }
+.net.mc { display: flex; }
+.net.mc i { width: 22px; height: 22px; border-radius: 50%; background: #eb001b; }
+.net.mc i + i { background: #f79e1b; margin-left: -9px; mix-blend-mode: screen; opacity: 0.95; }
+.net.amex { font: 800 0.62rem/1 system-ui, sans-serif; letter-spacing: 0.04em; background: #2e77bc; color: #fff; padding: 5px 5px 4px; border-radius: 3px; }
+.net.disc { font: 800 0.72rem/1 system-ui, sans-serif; letter-spacing: 0.02em; }
+.net.disc b { color: #f58220; }
+.net.plain { font: 600 0.72rem var(--mono); letter-spacing: 0.1em; }
+@media (prefers-reduced-motion: reduce) { .wcard { transition: none; } }
 .match-card { display: flex; justify-content: space-between; align-items: center; color: var(--mute); background: var(--ink); border-color: var(--ink); color: var(--ink-mute); }
 .match-card b { font: 500 1.6rem var(--mono); color: var(--t); }
 

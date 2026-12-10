@@ -230,7 +230,7 @@ export default function Onboarding() {
           )}
         </div>
         <div className="card">
-          <Wallet cards={profile.cards} favorite={profile.favoriteCard} />
+          <Wallet cards={profile.cards} favorite={profile.favoriteCard} holder={profile.name} />
         </div>
         <div className="card">
           <PersonalPerks profile={profile} />

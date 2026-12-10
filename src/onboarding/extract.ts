@@ -1,4 +1,4 @@
-import type { OutfitPiece, Profile, Slot, WalletCard } from "./types";
+import type { OutfitPiece, Profile, Slot } from "./types";
 
 export const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "'");
 const rx = (word: string) => new RegExp(`(^|[^a-z])${word}([^a-z]|$)`, "i");
@@ -50,50 +50,8 @@ export const ZODIAC: [string, string][] = [
 ];
 export const findZodiac = (s: string) => ZODIAC.find(([k]) => has(s, k))?.[1];
 
-// ---------- Credit cards ----------
-// Order matters: more specific names first.
-const CARDS: { match: string[]; card: WalletCard }[] = [
-  { match: ["amex platinum", "platinum card", "plat card", "the platinum"], card: { key: "amex-plat", name: "Amex Platinum", gradient: ["#e8e8e8", "#9a9a9a"], ink: "#222", network: "AMEX" } },
-  { match: ["amex gold", "gold card"], card: { key: "amex-gold", name: "Amex Gold", gradient: ["#f3d27a", "#b8892b"], ink: "#3a2a00", network: "AMEX" } },
-  { match: ["centurion", "black card"], card: { key: "amex-black", name: "Centurion (allegedly)", gradient: ["#2b2b2b", "#000"], ink: "#ddd", network: "AMEX" } },
-  { match: ["amex", "american express"], card: { key: "amex", name: "Amex Blue", gradient: ["#5aa9ff", "#1d5fbf"], ink: "#fff", network: "AMEX" } },
-  { match: ["sapphire reserve", "csr"], card: { key: "csr", name: "Sapphire Reserve", gradient: ["#2c3e63", "#0b1530"], ink: "#dfe8ff", network: "VISA" } },
-  { match: ["sapphire preferred", "csp", "sapphire"], card: { key: "csp", name: "Sapphire Preferred", gradient: ["#3f6fd8", "#16337a"], ink: "#fff", network: "VISA" } },
-  { match: ["freedom"], card: { key: "freedom", name: "Chase Freedom", gradient: ["#5ec4ff", "#1677c9"], ink: "#fff", network: "VISA" } },
-  { match: ["venture x"], card: { key: "venturex", name: "Venture X", gradient: ["#3b3f4a", "#15171c"], ink: "#eee", network: "VISA" } },
-  { match: ["venture"], card: { key: "venture", name: "Venture", gradient: ["#2e4d7a", "#132a4a"], ink: "#fff", network: "VISA" } },
-  { match: ["quicksilver", "capital one", "cap one"], card: { key: "capone", name: "Quicksilver", gradient: ["#c9d1d9", "#7d8792"], ink: "#111", network: "MC" } },
-  { match: ["apple card"], card: { key: "apple", name: "Apple Card", gradient: ["#ffffff", "#e6e6e6"], ink: "#111", network: "MC" } },
-  { match: ["discover"], card: { key: "discover", name: "Discover It", gradient: ["#ff9a3c", "#e2561a"], ink: "#fff", network: "DISC" } },
-  { match: ["citi", "double cash"], card: { key: "citi", name: "Citi Double Cash", gradient: ["#4dc3ff", "#0062a8"], ink: "#fff", network: "MC" } },
-  { match: ["bilt"], card: { key: "bilt", name: "Bilt", gradient: ["#222", "#444"], ink: "#fff", network: "MC" } },
-  { match: ["robinhood"], card: { key: "rh", name: "Robinhood Gold", gradient: ["#d7b45a", "#8a6a12"], ink: "#111", network: "VISA" } },
-  { match: ["revolut"], card: { key: "revolut", name: "Revolut", gradient: ["#6c7bff", "#1b1f5a"], ink: "#fff", network: "VISA" } },
-  { match: ["monzo"], card: { key: "monzo", name: "Monzo", gradient: ["#ff6b5b", "#e0423a"], ink: "#fff", network: "MC" } },
-  { match: ["chime"], card: { key: "chime", name: "Chime", gradient: ["#2ee69a", "#0a9c5e"], ink: "#04210f", network: "VISA" } },
-  { match: ["wells fargo"], card: { key: "wf", name: "Wells Fargo", gradient: ["#d71e28", "#8c0d13"], ink: "#ffcd41", network: "VISA" } },
-  { match: ["bank of america", "boa", "bofa"], card: { key: "bofa", name: "BofA Cash Rewards", gradient: ["#e31837", "#012169"], ink: "#fff", network: "VISA" } },
-  { match: ["target card", "redcard"], card: { key: "target", name: "Target RedCard", gradient: ["#e02020", "#a00000"], ink: "#fff", network: "STORE" } },
-  { match: ["costco"], card: { key: "costco", name: "Costco Citi", gradient: ["#e31837", "#005daa"], ink: "#fff", network: "VISA" } },
-  { match: ["debit"], card: { key: "debit", name: "Debit (humble)", gradient: ["#9aa5a3", "#5b6664"], ink: "#fff", network: "DEBIT" } },
-];
-
-export function findCards(s: string): WalletCard[] {
-  let t = norm(s);
-  const out: WalletCard[] = [];
-  for (const { match, card } of CARDS) {
-    const hit = match.find((m) => rx(m).test(t));
-    if (hit) {
-      out.push(card);
-      t = t.replace(new RegExp(hit, "gi"), " "); // consume so "amex gold" doesn't also add "amex"
-    }
-  }
-  return out;
-}
-
-export const mysteryCard = (): WalletCard => ({
-  key: "mystery", name: "Mystery Card", gradient: ["#14CFC4", "#0B8F88"], ink: "#0B0F10", network: "???",
-});
+// ---------- Credit cards: see cards.ts ----------
+export { findCards, mysteryCard } from "./cards";
 
 // ---------- Brands -> outfit ----------
 type BrandDef = { match: string[]; slot: Slot; piece: OutfitPiece; trait?: string };

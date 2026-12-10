@@ -8,12 +8,19 @@ export type OutfitPiece = {
   kind?: "glasses" | "watch" | "bag" | "chain";
 };
 
+export type CardFinish = "metal" | "plastic" | "matte";
+export type CardPattern = "none" | "brushed" | "lines" | "waves" | "arc" | "grid" | "dots" | "stripes" | "glow";
+
 export type WalletCard = {
   key: string;
   name: string;
   gradient: [string, string];
   ink: string;
-  network: string;
+  network: string; // VISA | MC | AMEX | DISC | STORE | DEBIT | CARD | ???
+  issuer?: string;
+  finish?: CardFinish;
+  pattern?: CardPattern;
+  accent?: string;
 };
 
 /** Anyone (or anything) in his life who shows up in the avatar's world. */
