@@ -20,8 +20,8 @@ export const partners: Partner[] = [
     tagline: "Tonight's empty rooms, tonight's insane prices.",
     blurb:
       "Hotel Delight lists boutique rooms that would otherwise sit empty. Instead of letting a perfectly good king suite go to waste, they push it through Shady Bid's agentic matching engine to someone whose vibe fits the property.",
-    sampleDeal: "Rooftop suite w/ hot tub, downtown — 1 night",
-    discount: "-87%",
+    sampleDeal: "Corner suite, downtown, 2 nights",
+    discount: "-36%",
     vibeMatch: ["Spontaneous", "Fire signs", "Main character energy"],
   },
   {
@@ -32,8 +32,8 @@ export const partners: Partner[] = [
     tagline: "Clean sheets. Questionable art. Unbeatable prices.",
     blurb:
       "OYOYO Rooms operates 40,000+ rooms across places you've definitely heard of and some you definitely haven't. They use Shady Bid to fill weeknight inventory with travelers whose risk tolerance matches the neighborhood.",
-    sampleDeal: "3 nights, 'city-adjacent' location, free breakfast (allegedly)",
-    discount: "-74%",
+    sampleDeal: "3 weeknights, design hotel, breakfast included",
+    discount: "-37%",
     vibeMatch: ["Chaotic neutral", "Sagittarius", "Will sleep anywhere"],
   },
   {
@@ -44,8 +44,8 @@ export const partners: Partner[] = [
     tagline: "Rent the car your neighbor never uses.",
     blurb:
       "Turnip lets people rent out their idle cars. Hosts with dead-week calendars drop surplus days into Shady Bid auctions, and our model matches the car's personality to yours. A Miata does not go to a Capricorn. We have rules.",
-    sampleDeal: "Convertible, full weekend, unlimited miles",
-    discount: "-81%",
+    sampleDeal: "Tesla Model Y, 3-day weekend",
+    discount: "-35%",
     vibeMatch: ["Road-trip brained", "Gemini", "Has an aux cord opinion"],
   },
   {
@@ -55,9 +55,9 @@ export const partners: Partner[] = [
     category: "Unsold airline seats",
     tagline: "Red-eyes for people with zero plans and full hearts.",
     blurb:
-      "FlyByNight Air releases unsold seats 6–48 hours before departure. Shady Bid's agent bids on your behalf so you wake up in Lisbon with no memory of booking it.",
-    sampleDeal: "Round trip, mystery European city, departs in 31 hours",
-    discount: "-92%",
+      "FlyByNight Air releases unsold seats 6–48 hours before departure. Shady Bid's agent bids on your behalf so you land in Lisbon for about a third less than the person in 14C.",
+    sampleDeal: "JFK ⇄ Lisbon round trip, unsold March seats",
+    discount: "-33%",
     vibeMatch: ["Impulsive", "Aries", "Owns a neck pillow"],
   },
   {
@@ -68,8 +68,8 @@ export const partners: Partner[] = [
     tagline: "Mansions between bookings. Yours for a weekend.",
     blurb:
       "Couchella manages high-end vacation homes. When a villa has a gap between celebrity bookings, it goes straight to Shady Bid's highest-vibe users first.",
-    sampleDeal: "6-bed villa w/ infinity pool, Tue–Thu",
-    discount: "-79%",
+    sampleDeal: "4-bed house w/ pool, 3 nights midweek",
+    discount: "-38%",
     vibeMatch: ["Leo", "Group-chat organizer", "Wears linen unironically"],
   },
   {
@@ -80,8 +80,8 @@ export const partners: Partner[] = [
     tagline: "Omakase at closing time. The fish is still fresh, we promise.",
     blurb:
       "Sushi Sensei drops end-of-night omakase seats and surplus platters to Shady Bid. Our model ensures only people with sufficiently refined palates (and a confirmed water sign) get first dibs.",
-    sampleDeal: "18-course omakase for 2, 9:45pm seating",
-    discount: "-68%",
+    sampleDeal: "14-course omakase for 2, 9:45pm seating",
+    discount: "-30%",
     vibeMatch: ["Pisces", "Foodie", "Says 'umami' in conversation"],
   },
 ];

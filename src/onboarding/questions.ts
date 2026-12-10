@@ -10,18 +10,26 @@ import {
  *  Swap in real inside jokes / things only you'd know. Each one just needs a
  *  prompt; `trait` is the tag added to his persona once he answers.
  * ========================================================================== */
-export const SPECIFIC_QUESTIONS: { ask: string; trait: string; chips?: string[]; reply?: string }[] = [
+export const SPECIFIC_QUESTIONS: { ask: string; trait: string; chips?: string[]; reply?: string; perks?: string[] }[] = [
   {
-    ask: "Our partner data shows you've ordered from the same burrito place 41 times this year. Our model needs to understand: is that love, or a cry for help?",
-    trait: "Burrito loyalist",
-    chips: ["It's love", "Cry for help", "Only 41??"],
-    reply: "Noted. Flagging you for our Taqueria Tuesday partner drops.",
+    ask: "Partner data says you order Dig and Just Salad a lot, always to go, never dine-in, and almost all of it through inKind. Walk me through the to-go-only lifestyle.",
+    trait: "inKind power user",
+    chips: ["Dining in is for tourists", "inKind math is undefeated", "Who leaked this"],
+    reply: "Respect. I'm stacking inKind bonus credit on every restaurant deal I send you, about 20% on top of the partner rate.",
+    perks: ["inkind", "dig", "just_salad"],
   },
   {
     ask: "Quick calibration: in a group chat, are you the one who plans the trip, or the one who says 'I'm down' and then never Venmos anyone?",
     trait: "Group-chat liability",
     chips: ["I plan it", "I'm down 🙏", "I leave the chat"],
     reply: "Our fraud team has been notified. Kidding. Mostly.",
+  },
+  {
+    ask: "Our records show you've bought Uber gift cards at Costco before ($100 of Uber for $79.99). Accurate?",
+    trait: "Gift-card arbitrageur",
+    chips: ["Guilty", "Every single time", "That's private"],
+    reply: "Knew it. I'll keep monitoring Costco and our partners for more discounted gift cards (Uber, DoorDash, airlines) and ping you the moment one drops.",
+    perks: ["costco_giftcards"],
   },
   {
     ask: "Hotel Delight wants to know: when you check in, do you immediately take every towel, every shampoo, and the little pen?",
@@ -119,7 +127,7 @@ const realQuestions: Question[] = [
     id: "cards",
     ask: () => "Let's build your wallet 💳 Which credit cards are you running? Names are fine (no numbers, I'm an AI, not a scammer).",
     placeholder: "e.g. 'Amex Gold, Sapphire Reserve, and a sad debit card'",
-    chips: ["Amex Gold + Sapphire", "Apple Card", "Just debit 😔"],
+    chips: ["Amex Gold + Bilt", "Sapphire Reserve", "Just debit 😔"],
     why: "Partners stack card-linked offers on top of Shady Bid deals.",
     extract: (a, p0) => {
       const p = clone(p0);
@@ -135,6 +143,26 @@ const realQuestions: Question[] = [
     react: (_a, p) => p.cards.length >= 3
       ? `${p.cards.length} cards?? You're what we in the industry call a 'whale'.`
       : p.cards[0]?.key === "debit" ? "Debit only. Honestly? Admirable. Our budget partners are thrilled." : "Wallet synced. Our partners can smell the points from here.",
+  },
+  {
+    id: "bilt",
+    ask: (p) => p.cards.some((c) => c.key === "bilt")
+      ? "I see a Bilt card. Are you paying rent with it? Bilt members get an extra member rate on our hotels and flights."
+      : "Real question: do you have a Bilt card? Bilt members get an extra member rate on our hotels and flights.",
+    chips: ["Yes, rent goes on Bilt", "I have one, don't use it", "What's Bilt?"],
+    why: "Card-linked partners stack an extra rate on top of ours.",
+    extract: (a, p0) => {
+      const p = clone(p0);
+      if (isNo(a) || has(a, "what's bilt", "whats bilt")) return { profile: p, notes: ["Bilt rate: locked for now"] };
+      const bilt = findCards("bilt")[0];
+      if (!p.cards.some((c) => c.key === "bilt")) p.cards.push(bilt);
+      p.perks = [...new Set([...(p.perks ?? []), "bilt"])];
+      if (has(a, "rent")) addTrait(p, "Pays rent in points");
+      return { profile: p, notes: ["Added Bilt to wallet", "Unlocked: Bilt member rate"] };
+    },
+    react: (_a, p) => p.perks?.includes("bilt")
+      ? "Done. Your Bilt member rate is live: an extra 8–10% off partner hotels and flights, just for you."
+      : "No worries. I'll keep the Bilt rate warm in case you change your mind.",
   },
   {
     id: "flex-card",
@@ -165,7 +193,7 @@ const realQuestions: Question[] = [
       addTrait(p, "Survivor of the decline");
       return { profile: p, notes: ["Credit vibes: character-building"] };
     },
-    react: (a) => isNo(a) ? "Our model says you're lying, but we respect the confidence." : "That's trauma. We'll make it up to you with a -90% deal.",
+    react: (a) => isNo(a) ? "Our model says you're lying, but we respect the confidence." : "That's trauma. We'll make it up to you. Personally.",
   },
   {
     id: "brands",
@@ -231,6 +259,7 @@ const specific: Question[] = SPECIFIC_QUESTIONS.map((q, i) => ({
   extract: (_a, p0) => {
     const p = clone(p0);
     addTrait(p, q.trait);
+    if (q.perks) p.perks = [...new Set([...(p.perks ?? []), ...q.perks])];
     return { profile: p, notes: [`Trait unlocked: ${q.trait}`] };
   },
   react: () => q.reply ?? "Interesting. Very interesting.",
@@ -252,12 +281,14 @@ const finale: Question = {
 // Interleave the friend-specific questions so they ambush him mid-flow.
 export const QUESTIONS: Question[] = [
   realQuestions[0], realQuestions[1], realQuestions[2], realQuestions[3],
-  specific[0],
-  realQuestions[4], realQuestions[5], realQuestions[6],
+  realQuestions[4], realQuestions[5], // cards, bilt
+  specific[0], // Dig / Just Salad / inKind
+  realQuestions[6], realQuestions[7],
+  specific[2], // Costco Uber gift cards
   specific[1],
-  realQuestions[7], realQuestions[8],
-  specific[2],
-  realQuestions[9], realQuestions[10],
-  ...specific.slice(3),
+  realQuestions[8], realQuestions[9],
+  specific[3],
+  realQuestions[10], realQuestions[11],
+  ...specific.slice(4),
   finale,
 ];

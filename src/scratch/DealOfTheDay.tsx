@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ScratchCard from "./ScratchCard";
 import Confetti from "./Confetti";
 import { Sparkle } from "../components/Logo";
-import { dealOfTheDay, todayKey } from "../data/dailyDeals";
+import { dealOfTheDay, loadPersona, priceDeal, todayKey } from "../data/dailyDeals";
 
 const STORE = "hagglr.scratch";
 const CLAIM_WINDOW_MS = 15 * 60 * 1000;
@@ -29,7 +29,9 @@ export default function DealOfTheDay() {
   const [st, setSt] = useState<State>(load);
   const [now, setNow] = useState(Date.now());
   const [party, setParty] = useState(false);
-  const hasPersona = !!localStorage.getItem("hagglr.persona");
+  const persona = loadPersona();
+  const hasPersona = !!persona;
+  const priced = priceDeal(deal, persona);
 
   useEffect(() => { localStorage.setItem(STORE, JSON.stringify(st)); }, [st]);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
@@ -38,7 +40,6 @@ export default function DealOfTheDay() {
   const claimLeft = revealed ? st.revealedAt! + CLAIM_WINDOW_MS - now : 0;
   const expired = revealed && !st.claimed && claimLeft <= 0;
   const midnight = new Date(); midnight.setHours(24, 0, 0, 0);
-  const off = Math.round((1 - deal.now / deal.was) * 100);
 
   function onReveal() {
     setSt((s) => ({ ...s, revealedAt: Date.now() }));
@@ -58,17 +59,33 @@ export default function DealOfTheDay() {
         <div className="dotd-prize">
           <div className="dotd-top">
             <span className="dotd-emoji">{deal.emoji}</span>
-            <span className="disc-pill big">-{off}%</span>
+            <span className="disc-pill big">-{priced.off}%</span>
           </div>
           <p className="eyebrow">{deal.partner}</p>
           <h3 className="dotd-title">{deal.title}</h3>
           <div className="dotd-price">
-            <s>${deal.was.toLocaleString()}</s>
-            <b>${deal.now}</b>
+            <s>${priced.retail.toLocaleString()}</s>
+            <b>${priced.final.toLocaleString()}</b>
           </div>
           <p className="dotd-perk">{deal.perk}</p>
         </div>
       </ScratchCard>
+
+      {revealed && (
+        <div className="breakdown pop-in">
+          <div className="bd-row"><span>Public price</span><span className="mono">${priced.retail.toLocaleString()}</span></div>
+          {priced.lines.map((l) => (
+            <div key={l.label} className={`bd-row${l.personal ? " personal" : ""}${l.locked ? " locked" : ""}`}>
+              <span>{l.personal && !l.locked && <Sparkle size={10} />} {l.label}{l.locked && " (locked)"}</span>
+              <span className="mono">{l.locked ? "—" : `-$${Math.abs(l.amount).toLocaleString()}`}</span>
+            </div>
+          ))}
+          <div className="bd-row total"><span>Your price{persona?.name ? `, ${persona.name.split(" ")[0]}` : ""}</span><span className="mono">${priced.final.toLocaleString()}</span></div>
+          {priced.personalSavings > 0 && (
+            <p className="bd-note">${priced.personalSavings} of that is yours alone. Other members don't see these stacks.</p>
+          )}
+        </div>
+      )}
 
       {revealed && (
         <div className="dotd-claim pop-in">
@@ -85,7 +102,7 @@ export default function DealOfTheDay() {
           ) : hasPersona ? (
             <>
               <button className="btn btn-lg btn-block" onClick={() => setSt((s) => ({ ...s, claimed: true, queue: 3 + Math.floor(Math.random() * 9) }))}>
-                Claim for ${deal.now}
+                Claim for ${priced.final.toLocaleString()}
               </button>
               <p className="fineprint center">Claim window closes in <strong className="timer">{fmt(claimLeft)}</strong></p>
             </>

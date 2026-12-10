@@ -27,6 +27,8 @@ export type Profile = {
   outfit: Partial<Record<Slot, OutfitPiece>>;
   brands: string[];
   emojis?: string;
+  /** Personal discount unlocks: bilt, inkind, costco_giftcards, dig, just_salad */
+  perks?: string[];
   answers: Record<string, string>;
 };
 

@@ -14,6 +14,7 @@
   --mist: #e9fbf9;     /* soft panels, selected rows, deal card backs */
   --mute: #5b6466;     /* graphite: secondary text, fine print */
   --line: #e3e8e8;
+  --graphite: #5b6466;
   --hot: #d9534f;      /* only for countdowns running out */
   --radius: 18px;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -351,3 +352,37 @@ details p { color: var(--mute); margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Personal price breakdown ===== */
+.breakdown { margin-top: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 0.88rem; }
+.bd-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; color: var(--graphite); }
+.bd-row .mono { font-family: var(--mono); color: var(--ink); }
+.bd-row.personal { color: var(--tt); font-weight: 600; }
+.bd-row.personal .mono { color: var(--tt); }
+.bd-row.locked, .bd-row.locked .mono { color: #a3abac; font-weight: 400; }
+.bd-row.total { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 9px; font-weight: 700; color: var(--ink); font-size: 1rem; }
+.bd-note { margin: 6px 0 0; font-size: 0.8rem; color: var(--tt); background: var(--mist); border-radius: 10px; padding: 6px 10px; }
+
+/* ===== Personal perks ===== */
+.perks .eyebrow { margin-bottom: 8px; }
+.perk { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); opacity: 0.6; }
+.perk:first-of-type { border-top: 0; }
+.perk.on { opacity: 1; }
+.perk b { font-size: 0.9rem; }
+.perk p { margin: 2px 0 0; font-size: 0.8rem; color: var(--graphite); }
+.perk-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; background: var(--line); }
+.perk.on .perk-dot { background: var(--t); color: var(--ink); font-weight: 800; }
+.deals-copy .card { margin: 18px 0; }
+
+/* ===== Gift card watch + pipeline ===== */
+.deals-extras { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; padding-top: 0; }
+@media (max-width: 860px) { .deals-extras { grid-template-columns: 1fr; } }
+.giftwatch h3, .growing h3 { margin: 4px 0 6px; }
+.gw-lede, .growing > p { color: var(--graphite); font-size: 0.92rem; margin: 0 0 12px; }
+.gw-list { list-style: none; margin: 0; padding: 0; }
+.gw-list li { display: grid; grid-template-columns: 1fr 1.1fr 0.8fr 1fr; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.86rem; }
+.gw-list .mono { font-family: var(--mono); }
+.gw-where { color: var(--graphite); }
+.gw-status { justify-self: end; font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: var(--line); color: var(--graphite); white-space: nowrap; }
+.gw-list li.hot .gw-status { background: var(--mist); color: var(--tt); font-weight: 600; }
+@media (max-width: 520px) { .gw-list li { grid-template-columns: 1fr 1fr; } .gw-status { justify-self: start; } }

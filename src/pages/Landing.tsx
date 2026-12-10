@@ -4,7 +4,7 @@ import AccessForm from "../components/AccessForm";
 import { Sparkle } from "../components/Logo";
 
 const stats = [
-  { value: "-84%", label: "avg. discount in alpha" },
+  { value: "47%", label: "avg. saved in alpha, stacked" },
   { value: "12", label: "proprietary vibe dimensions" },
   { value: "∞", label: "tokens burned (responsibly)" },
   { value: "2,341", label: "people on the waitlist" },
@@ -101,7 +101,7 @@ export default function Landing() {
           <div className="teaser-foil"><Sparkle size={56} color="#0B0F10" /><span>SCRATCH</span></div>
           <div>
             <p className="eyebrow"><Sparkle size={12} /> New: deal of the day</p>
-            <h2>One scratch-off a day. <span className="grad">Up to 99% off.</span></h2>
+            <h2>One scratch-off a day. <span className="grad">Up to 60% off, stacked for you.</span></h2>
             <p className="section-lede">Today's card is live. Scratch it, and you've got 15 minutes to claim before it goes to the next best vibe match.</p>
             <Link to="/deals" className="btn btn-lg">Scratch today's card</Link>
           </div>
@@ -115,7 +115,8 @@ export default function Landing() {
         <h2>Too much inventory. Not enough vibes. <span className="grad">We fixed it.</span></h2>
         <p className="section-lede">
           Every night, thousands of hotel rooms, rental cars and airline seats go unsold. Brands would
-          rather sell them for pennies than for nothing, but only to the <em>right</em> people. That's where
+          rather quietly sell them at 30–40% off than let them go to waste, but only to the <em>right</em> people,
+          without tanking their public prices. That's where
           you (and your birth chart) come in.
         </p>
         <div className="steps">
