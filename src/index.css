@@ -293,3 +293,59 @@ details p { color: var(--muted); margin-bottom: 0; }
 .wcard-num { grid-column: 1 / -1; font-size: .78rem; letter-spacing: .12em; opacity: .75; }
 .match-card { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
 .match-card b { font: 700 1.6rem "Space Grotesk"; color: var(--turq); }
+
+/* ---------------- scratch-offs ---------------- */
+.scratch { position: relative; border-radius: var(--radius); overflow: hidden; user-select: none; }
+.scratch-content { position: relative; }
+.scratch-foil { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; border-radius: var(--radius); }
+.scratch-foil:active { cursor: grabbing; }
+.scratch-meter {
+  position: absolute; right: 12px; bottom: 12px; font: 700 .75rem "Space Grotesk"; color: #032;
+  background: rgba(255,255,255,.75); padding: 3px 9px; border-radius: 999px; pointer-events: none;
+}
+.scratched .scratch-content { animation: popIn .5s cubic-bezier(.2,1.6,.4,1); }
+
+.dotd { position: relative; display: grid; gap: 16px; }
+.dotd-head, .dotd-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.dotd-foot b { color: var(--turq); font-family: "Space Grotesk"; }
+.dotd-link a { color: var(--turq); }
+.dotd-prize {
+  min-height: 300px; padding: 28px; border-radius: var(--radius);
+  background: radial-gradient(400px 200px at 80% 0%, rgba(64,224,208,.25), transparent), linear-gradient(160deg, #0f2e2c, #071817);
+  border: 1px solid var(--border);
+}
+.dotd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.dotd-emoji { font-size: 3rem; }
+.dotd-title { font-size: 1.5rem; line-height: 1.2; }
+.dotd-price { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 6px; }
+.dotd-price s { color: var(--muted); font-size: 1.2rem; }
+.dotd-price b { font: 700 3.2rem "Space Grotesk"; color: var(--turq); text-shadow: 0 0 30px rgba(64,224,208,.5); }
+.dotd-perk { color: var(--turq-light); margin: 0; font-size: .92rem; }
+.dotd-claim { display: grid; gap: 8px; }
+.timer { color: var(--hot); font-family: "Space Grotesk"; }
+.claimed { padding: 18px; border-radius: 14px; border: 1px dashed var(--turq-deep); background: rgba(64,224,208,.06); }
+.claimed p { color: var(--muted); margin: 6px 0 0; }
+.claimed strong { color: var(--turq); }
+
+.deals-page { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+@media (max-width: 860px) { .deals-page { grid-template-columns: 1fr; } }
+.lede.left { margin-left: 0; }
+.locked-card { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: rgba(64,224,208,.04); margin-bottom: 16px; filter: saturate(.6); }
+.locked-card span { font-size: 1.6rem; }
+.locked-card p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+.inline-link { color: var(--turq); text-decoration: underline; }
+
+.teaser-card { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: center; padding: 32px; }
+@media (max-width: 700px) { .teaser-card { grid-template-columns: 1fr; } }
+.scratch-teaser { padding-top: 20px; padding-bottom: 20px; }
+.teaser-foil {
+  aspect-ratio: 1; border-radius: 22px; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 3rem;
+  background: linear-gradient(135deg, #a7fff6, #40e0d0 40%, #d8fffb 55%, #0fa3a3); color: #032;
+  box-shadow: 0 20px 60px -20px rgba(64,224,208,.7); transform: rotate(-6deg); animation: wiggle 3s ease-in-out infinite;
+}
+.teaser-foil span { font: 700 1rem "Space Grotesk"; letter-spacing: .2em; }
+@keyframes wiggle { 50% { transform: rotate(4deg) scale(1.03); } }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { top: 105vh; transform: translateX(var(--drift)) rotate(720deg); } }

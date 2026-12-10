@@ -132,7 +132,7 @@ export default function Onboarding() {
 
         {done ? (
           <div className="chat-done">
-            <Link to="/deals" className="btn btn-lg btn-block">See my first matched deal →</Link>
+            <Link to="/deals" className="btn btn-lg btn-block">Scratch my first deal 🪙</Link>
           </div>
         ) : (
           <form className="chat-input" onSubmit={onSubmit}>

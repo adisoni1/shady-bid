@@ -97,6 +97,19 @@ export default function Landing() {
         ))}
       </section>
 
+      {/* SCRATCH TEASER */}
+      <section className="section scratch-teaser">
+        <div className="card teaser-card">
+          <div className="teaser-foil">🪙<span>SCRATCH</span></div>
+          <div>
+            <p className="eyebrow">New · Deal of the Day</p>
+            <h2>One scratch-off. Every day. <span className="grad">Up to -99%.</span></h2>
+            <p className="section-lede">Today's card is live. Scratch it, and you've got 15 minutes to claim before it goes to the next best vibe match.</p>
+            <Link to="/deals" className="btn btn-lg">Scratch today's card →</Link>
+          </div>
+        </div>
+      </section>
+
       {/* HOW */}
       <section id="how" className="section">
         <p className="eyebrow">How it works</p>
