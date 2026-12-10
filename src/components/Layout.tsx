@@ -21,6 +21,7 @@ export default function Layout() {
           <NavLink to="/deals">Deals</NavLink>
           <NavLink to="/auctions">Auctions</NavLink>
           <Link to="/#partners">Partners</Link>
+          <NavLink to="/onboarding">Onboarding</NavLink>
           <Link to="/#apply" className="btn btn-sm">Request access</Link>
         </nav>
       </header>

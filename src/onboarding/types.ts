@@ -1,0 +1,56 @@
+export type Slot = "top" | "bottoms" | "shoes" | "hat" | "accessory";
+
+export type OutfitPiece = {
+  brand: string;
+  label: string; // text printed on the item
+  color: string;
+  ink: string; // text color
+  kind?: "glasses" | "watch" | "bag" | "chain";
+};
+
+export type WalletCard = {
+  key: string;
+  name: string;
+  gradient: [string, string];
+  ink: string;
+  network: string;
+};
+
+export type Profile = {
+  name?: string;
+  city?: string;
+  zodiac?: string;
+  traits: string[];
+  family: { partner: boolean; kids: number; pets: string[] };
+  cards: WalletCard[];
+  favoriteCard?: string;
+  outfit: Partial<Record<Slot, OutfitPiece>>;
+  brands: string[];
+  emojis?: string;
+  answers: Record<string, string>;
+};
+
+export const emptyProfile = (): Profile => ({
+  traits: [],
+  family: { partner: false, kids: 0, pets: [] },
+  cards: [],
+  outfit: {},
+  brands: [],
+  answers: {},
+});
+
+/** What a question's extractor returns: the new profile + human-readable "insights" shown in the chat. */
+export type Extraction = { profile: Profile; notes: string[] };
+
+export type Question = {
+  id: string;
+  /** Agent's prompt. Can use the profile so far (e.g. the name). */
+  ask: (p: Profile) => string;
+  placeholder?: string;
+  chips?: string[];
+  /** Short "why we ask" line, for the fake-legit feel. */
+  why?: string;
+  extract: (answer: string, p: Profile) => Extraction;
+  /** Agent's reaction after extraction. */
+  react: (answer: string, p: Profile, notes: string[]) => string;
+};

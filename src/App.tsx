@@ -4,12 +4,14 @@ import Landing from "./pages/Landing";
 import PartnerPage from "./pages/PartnerPage";
 import ComingSoon from "./pages/ComingSoon";
 import Admin from "./pages/Admin";
+import Onboarding from "./pages/Onboarding";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Landing />} />
+        <Route path="onboarding" element={<Onboarding />} />
         <Route path="partners/:slug" element={<PartnerPage />} />
         <Route
           path="deals"

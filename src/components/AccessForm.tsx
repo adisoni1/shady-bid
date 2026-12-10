@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { submitAccessRequest } from "../lib/waitlist";
 
 const ZODIAC = [
@@ -66,6 +67,9 @@ export default function AccessForm() {
           Our partner agents are already reviewing your profile. Expect a personal deal drop once beta
           cohort 1 opens. Don't tell your friends. Actually, do. It moves you up.
         </p>
+        <Link to="/onboarding" className="btn btn-lg" style={{ marginTop: 12 }}>
+          Skip the line: chat with your AI agent →
+        </Link>
       </div>
     );
   }
