@@ -16,12 +16,15 @@ export type WalletCard = {
   network: string;
 };
 
+/** Anyone (or anything) in his life who shows up in the avatar's world. */
+export type CrewMember = { role: string; name?: string };
+
 export type Profile = {
   name?: string;
   city?: string;
   zodiac?: string;
   traits: string[];
-  family: { partner: boolean; kids: number; pets: string[] };
+  family: { partner: boolean; kids: number; pets: string[]; crew?: CrewMember[] };
   cards: WalletCard[];
   favoriteCard?: string;
   outfit: Partial<Record<Slot, OutfitPiece>>;

@@ -6,6 +6,7 @@ import Avatar from "../onboarding/Avatar";
 import Wallet from "../onboarding/Wallet";
 import { Mark, Sparkle } from "../components/Logo";
 import { PersonalPerks } from "../components/Perks";
+import { crewSummary } from "../onboarding/crew";
 import { applyPatch, askShady, TOPIC_COUNT, type Turn } from "../onboarding/ai";
 
 type Msg = { from: "agent" | "user"; text: string; notes?: string[]; why?: string };
@@ -216,6 +217,7 @@ export default function Onboarding() {
           <p className="persona-meta">
             {[profile.city && `📍 ${profile.city}`, profile.zodiac].filter(Boolean).join(" · ") || "Answer questions to generate your persona"}
           </p>
+          {crewSummary(profile) && <p className="persona-crew">Crew: {crewSummary(profile)}</p>}
           {profile.brands.length > 0 && (
             <div className="brand-row">
               {profile.brands.map((b) => <span key={b} className="brand-tag pop-in">{b}</span>)}

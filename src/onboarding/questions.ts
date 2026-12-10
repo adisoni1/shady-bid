@@ -1,4 +1,5 @@
-import type { Question } from "./types";
+import type { CrewMember, Question } from "./types";
+import { crewOf, extractCrew, isPartner, isTurkey, setCrew } from "./crew";
 import {
   addTrait, applyBrands, clone, countBefore, findBrands, findCards, findZodiac,
   has, isNo, isYes, mysteryCard, titleCase,
@@ -40,6 +41,12 @@ export const SPECIFIC_QUESTIONS: { ask: string; trait: string; chips?: string[];
 ];
 
 /* ========================================================================== */
+
+function crewNotes(crew: CrewMember[]): string[] {
+  const c = new Map<string, number>();
+  for (const m of crew) c.set(m.role, (c.get(m.role) ?? 0) + 1);
+  return [...c].map(([r, k]) => `Added ${k > 1 ? `${k} ${r}s` : `your ${r}`}`);
+}
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 const first = (name?: string) => name?.split(" ")[0] ?? "friend";
@@ -95,8 +102,10 @@ const realQuestions: Question[] = [
     extract: (a, p0) => {
       const p = clone(p0);
       const notes: string[] = [];
-      if (has(a, "wife", "husband", "girlfriend", "boyfriend", "gf", "bf", "partner", "fiance", "fiancee", "fiancé", "married", "spouse", "missus")) {
-        p.family.partner = true; notes.push("Added partner to your avatar");
+      const crew = extractCrew(a);
+      if (crew.length) {
+        setCrew(p, crew);
+        notes.push(...crewNotes(crew));
       }
       let kids = countBefore(a, ["kids?", "children", "sons?", "daughters?", "babies", "baby", "boys?", "girls?", "twins?"]);
       if (!kids && has(a, "kid", "kids", "son", "daughter", "children", "baby")) kids = has(a, "kids", "children") ? 2 : 1;
@@ -109,13 +118,20 @@ const realQuestions: Question[] = [
       if (has(a, "bird", "parrot")) pets.push("🦜");
       if (has(a, "snake", "lizard", "gecko")) pets.push("🦎");
       if (pets.length) { p.family.pets = pets; notes.push(`Added pet${pets.length > 1 ? "s" : ""} ${pets.join(" ")}`); }
-      if (!notes.length && isYes(a)) { p.family.partner = true; notes.push("Added family to your avatar"); }
-      if (has(a, "steve") || /friend who|roommate|always around/i.test(a)) { addTrait(p, "Has a Steve"); notes.push("Detected: a Steve"); }
+      if (!notes.length && isYes(a)) { setCrew(p, [{ role: "partner" }]); notes.push("Added family to your avatar"); }
+      if (crew.some((m) => /friend/.test(m.role))) addTrait(p, "Has a Steve");
+      if (crew.filter((m) => isPartner(m.role)).length > 1) addTrait(p, "Polycule logistics expert");
+      if (crew.some((m) => isTurkey(m.role))) addTrait(p, "Turkey custody");
       if (!notes.length) { addTrait(p, "Lone wolf"); notes.push("Solo traveler mode: on"); }
       return { profile: p, notes };
     },
     react: (_a, p) => {
       const f = p.family;
+      const crew = crewOf(p);
+      const partners = crew.filter((m) => isPartner(m.role)).length;
+      if (crew.some((m) => isTurkey(m.role))) return "An emotional support turkey. Our pet-friendly partners have... questions. I've answered them on your behalf.";
+      if (partners > 1) return `${partners} partners. Love that for all of you. Unlocking group suites and bigger tables.`;
+      if (crew.some((m) => /friend/.test(m.role)) && f.partner) return "A partner and a permanent plus-one. Booking rooms with a pull-out from now on.";
       if (f.kids >= 2) return "A full household! Unlocking family suites and 'kids eat free' partners.";
       if (f.partner && f.pets.length) return "Partner and a pet? You're one throw pillow away from a Couchella villa deal.";
       if (f.partner) return "Love is in the dataset. Adding couples' getaway inventory.";

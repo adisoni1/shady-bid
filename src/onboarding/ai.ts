@@ -1,12 +1,13 @@
 // Browser side of the AI chat. Talks to /api/chat (server holds the Gemini key)
 // and maps the model's structured "patch" onto the pre-made avatar/wallet assets.
-import type { Profile } from "./types";
+import type { CrewMember, Profile } from "./types";
+import { setCrew } from "./crew";
 import { addTrait, applyBrands, clone, findBrands, findCards, findZodiac, titleCase } from "./extract";
 
 export type Turn = { role: "user" | "agent"; text: string };
 export type AiPatch = {
   name?: string; city?: string; zodiac?: string;
-  partner?: boolean; kids?: number; pets?: string[];
+  partner?: boolean; crew?: CrewMember[]; kids?: number; pets?: string[];
   cards?: string[]; favoriteCard?: string; brands?: string[];
   traits?: string[]; perks?: string[]; emojis?: string;
 };
@@ -30,14 +31,15 @@ export async function askShady(history: Turn[], covered: string[], profile: Prof
   return data;
 }
 
-const PET_EMOJI: Record<string, string> = { dog: "🐕", cat: "🐈", fish: "🐟", bird: "🦜", lizard: "🦎", other: "🐾" };
+const PET_EMOJI: Record<string, string> = { dog: "🐕", cat: "🐈", fish: "🐟", bird: "🦜", lizard: "🦎", turkey: "🦃", other: "🐾" };
 
 export function applyPatch(p0: Profile, patch: AiPatch = {}): Profile {
   const p = clone(p0);
   if (patch.name) p.name = titleCase(patch.name).slice(0, 30);
   if (patch.city) p.city = titleCase(patch.city).slice(0, 32);
   if (patch.zodiac) p.zodiac = findZodiac(patch.zodiac) ?? patch.zodiac.slice(0, 24);
-  if (typeof patch.partner === "boolean") p.family.partner = patch.partner;
+  if (Array.isArray(patch.crew) && patch.crew.length) setCrew(p, patch.crew);
+  else if (patch.partner === true && !p.family.crew?.length) setCrew(p, [{ role: "partner" }]);
   if (typeof patch.kids === "number") p.family.kids = Math.max(0, Math.min(4, Math.round(patch.kids)));
   if (patch.pets?.length) p.family.pets = [...new Set(patch.pets.map((x) => PET_EMOJI[x] ?? "🐾"))].slice(0, 3);
   for (const name of patch.cards ?? []) {

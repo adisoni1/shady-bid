@@ -27,7 +27,7 @@ const NUM_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 
 export function countBefore(s: string, nouns: string[]): number {
   const t = norm(s);
   for (const n of nouns) {
-    const m = t.match(new RegExp(`(\\d+|a|an|one|two|three|four|five|six|couple of|couple)\\s+(?:little\\s+|young\\s+|small\\s+)?${n}`));
+    const m = t.match(new RegExp(`(\\d+|a|an|one|two|three|four|five|six|couple of|couple)\\s+(?:little\\s+|young\\s+|small\\s+)?${n}(?![a-z])`));
     if (m) return Number(m[1]) || NUM_WORDS[m[1].replace(" of", "")] || 1;
   }
   return 0;

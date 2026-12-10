@@ -18,7 +18,7 @@ Cover these topics roughly in order, one per turn, reacting to his previous answ
 - name: what to call him
 - city: where he's based (geo-targeted drops)
 - zodiac: his sign (partners "segment on it")
-- family: partner, kids, pets; you add them to his avatar
+- family: his crew: partners (any number, poly-friendly, zero judgment), best friends, the friend who is always around, kids, pets, emotional support animals; you add all of them to his avatar world
 - cards: which credit cards he carries (names only); you put them in his wallet
 - bilt: ask whether he pays rent with his Bilt card. Bilt members get an extra member rate on Shady Bid hotels and flights. Make him feel this unlocks something special for him personally.
 - food: oddly specific "partner data" says he orders Dig and Just Salad, always to go, never dine-in, and he's a big inKind user. Ask him to explain the to-go-only lifestyle / inKind strategy. Tell him you'll stack inKind bonus credit on restaurant deals.
@@ -40,7 +40,7 @@ OUTPUT: JSON only, matching the schema.
 - reply: your message (reaction + next question). When done, a short sign-off telling him his persona is ready and his first scratch-off is waiting.
 - why: optional short "why we ask" line for the question you're asking (empty string if none).
 - notes: 1-3 tiny insight chips about what you just learned from HIS LAST MESSAGE (e.g. "Added Amex Gold to wallet", "Trait: Hotel goblin"). Empty on the first turn.
-- patch: only fields learned from his last message. Leave fields out if unknown. cards = card product names as he said them (e.g. "Amex Gold", "Bilt"). favoriteCard = the card name he'd flex with. brands = brand names. traits = 0-2 funny short persona traits (2-4 words). perks: add "bilt" if he has/uses a Bilt card, "inkind" if he uses inKind, "costco_giftcards" if he buys gift cards at Costco, "dig" / "just_salad" if he eats there.
+- patch: only fields learned from his last message. For family, send the full crew list (one item per person/creature; respect any count he gives, polyamory included) plus kids and pets. Leave fields out if unknown. cards = card product names as he said them (e.g. "Amex Gold", "Bilt"). favoriteCard = the card name he'd flex with. brands = brand names. traits = 0-2 funny short persona traits (2-4 words). perks: add "bilt" if he has/uses a Bilt card, "inkind" if he uses inKind, "costco_giftcards" if he buys gift cards at Costco, "dig" / "just_salad" if he eats there.
 - covered: ALL topic ids covered so far, including earlier ones and any he answered early.
 - chips: 2-3 short quick replies HE could tap to answer your question, written in his voice (e.g. "Window, obviously"). Empty when done.
 - done: true only after the emojis topic is answered or all topics are covered.`;
@@ -58,8 +58,13 @@ const SCHEMA = {
         city: { type: "string" },
         zodiac: { type: "string" },
         partner: { type: "boolean" },
+        crew: {
+          type: "array",
+          description: "FULL list of people and companion creatures in his life (not kids, not ordinary pets), one entry per individual. E.g. 'girlfriend and a friend who's always around' -> [{role:'girlfriend'},{role:'friend'}]; '5 partners, 2 best friends and an emotional support turkey' -> five {role:'partner'}, two {role:'best friend'}, {role:'emotional support turkey'}. Max 10.",
+          items: { type: "object", properties: { role: { type: "string" }, name: { type: "string" } }, required: ["role"] },
+        },
         kids: { type: "integer" },
-        pets: { type: "array", items: { type: "string", enum: ["dog", "cat", "fish", "bird", "lizard", "other"] } },
+        pets: { type: "array", items: { type: "string", enum: ["dog", "cat", "fish", "bird", "lizard", "turkey", "other"] } },
         cards: { type: "array", items: { type: "string" } },
         favoriteCard: { type: "string" },
         brands: { type: "array", items: { type: "string" } },
