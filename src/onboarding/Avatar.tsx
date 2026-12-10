@@ -100,15 +100,15 @@ export default function Avatar({ profile }: { profile: Profile }) {
   const kidsX = [292, 338, 36];
   const petX = [240, 132, 60];
   return (
-    <svg viewBox="0 0 380 320" className="avatar-svg" role="img" aria-label="Your Hagglr persona">
+    <svg viewBox="0 0 380 320" className="avatar-svg" role="img" aria-label="Your Shady Bid persona">
       <defs>
         <radialGradient id="halo" cx="50%" cy="45%" r="50%">
-          <stop offset="0%" stopColor="#40e0d0" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#40e0d0" stopOpacity="0" />
+          <stop offset="0%" stopColor="#14CFC4" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#E9FBF9" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx={190} cy={170} r={150} fill="url(#halo)" />
-      <ellipse cx={190} cy={GROUND + 2} rx={170} ry={10} fill="#40e0d022" />
+      <ellipse cx={190} cy={GROUND + 2} rx={170} ry={10} fill="#0B0F1012" />
 
       {family.partner && (
         <Figure className="pop-in" x={100} s={0.9} skin="#e8b896" hair="#6b3b1f" longHair top={{ color: "#c46ab8" }} bottoms={{ color: "#333a4a" }} shoes={{ color: "#fff" }} />
@@ -132,10 +132,10 @@ export default function Avatar({ profile }: { profile: Profile }) {
       {family.pets.map((pet, i) => (
         <text key={i} className="pop-in" x={petX[i]} y={GROUND - 2} fontSize={34} textAnchor="middle">{pet}</text>
       ))}
-      {family.kids > 3 && <text x={350} y={GROUND - 120} fontSize={14} fill="#a7fff6" fontWeight={700}>+{family.kids - 3}</text>}
+      {family.kids > 3 && <text x={350} y={GROUND - 120} fontSize={14} fill="#08776F" fontWeight={700}>+{family.kids - 3}</text>}
 
       {profile.zodiac && (
-        <text x={16} y={30} fontSize={22} fill="#a7fff6">{profile.zodiac.split(" ")[0]}</text>
+        <text x={16} y={30} fontSize={22} fill="#08776F">{profile.zodiac.split(" ")[0]}</text>
       )}
       {profile.emojis && (
         <text x={364} y={30} fontSize={20} textAnchor="end">{profile.emojis}</text>

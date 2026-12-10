@@ -76,7 +76,7 @@ export function findCards(s: string): WalletCard[] {
 }
 
 export const mysteryCard = (): WalletCard => ({
-  key: "mystery", name: "Mystery Card", gradient: ["#40e0d0", "#0fa3a3"], ink: "#032", network: "???",
+  key: "mystery", name: "Mystery Card", gradient: ["#14CFC4", "#0B8F88"], ink: "#0B0F10", network: "???",
 });
 
 // ---------- Brands -> outfit ----------

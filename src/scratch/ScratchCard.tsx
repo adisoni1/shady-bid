@@ -10,7 +10,7 @@ type Props = {
 };
 
 /** A canvas "foil" over its children that you scratch off with mouse or finger. */
-export default function ScratchCard({ children, threshold = 0.5, revealed = false, onReveal, label = "SCRATCH HERE" }: Props) {
+export default function ScratchCard({ children, threshold = 0.5, revealed = false, onReveal, label = "Scratch here" }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
@@ -28,22 +28,32 @@ export default function ScratchCard({ children, threshold = 0.5, revealed = fals
     const ctx = c.getContext("2d")!;
     ctx.scale(dpr, dpr);
 
-    // Foil: turquoise metallic gradient + sparkles + diagonal stripes
+    // Foil: signal turquoise with a soft sheen, the tag's diagonal stripes, and brand sparkles.
     const g = ctx.createLinearGradient(0, 0, width, height);
-    g.addColorStop(0, "#a7fff6"); g.addColorStop(0.35, "#40e0d0"); g.addColorStop(0.55, "#d8fffb");
-    g.addColorStop(0.75, "#2bb8ab"); g.addColorStop(1, "#0fa3a3");
+    g.addColorStop(0, "#14CFC4"); g.addColorStop(0.45, "#3FE0D6"); g.addColorStop(0.55, "#14CFC4"); g.addColorStop(1, "#0B8F88");
     ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
-    ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 8;
-    for (let x = -height; x < width; x += 22) { ctx.beginPath(); ctx.moveTo(x, height); ctx.lineTo(x + height, 0); ctx.stroke(); }
-    for (let i = 0; i < 70; i++) {
-      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.7})`;
-      ctx.beginPath(); ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 8;
+    for (let x = -height; x < width; x += 26) { ctx.beginPath(); ctx.moveTo(x, height); ctx.lineTo(x + height, 0); ctx.stroke(); }
+    const sparkle = (cx: number, cy: number, r: number) => {
+      const k = r * 0.18;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r);
+      ctx.bezierCurveTo(cx, cy - k, cx + k, cy, cx + r, cy);
+      ctx.bezierCurveTo(cx + k, cy, cx, cy + k, cx, cy + r);
+      ctx.bezierCurveTo(cx, cy + k, cx - k, cy, cx - r, cy);
+      ctx.bezierCurveTo(cx - k, cy, cx, cy - k, cx, cy - r);
+      ctx.fill();
+    };
+    for (let i = 0; i < 22; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${0.25 + Math.random() * 0.5})`;
+      sparkle(Math.random() * width, Math.random() * height, 3 + Math.random() * 7);
     }
-    ctx.fillStyle = "rgba(3,40,38,.85)"; ctx.textAlign = "center";
-    ctx.font = `700 ${Math.min(30, width / 12)}px "Space Grotesk", sans-serif`;
+    ctx.fillStyle = "#0B0F10"; ctx.textAlign = "center";
+    ctx.font = `700 ${Math.min(30, width / 13)}px "Inter Tight", Inter, sans-serif`;
     ctx.fillText(label, width / 2, height / 2 - 4);
-    ctx.font = `500 ${Math.min(14, width / 26)}px Inter, sans-serif`;
-    ctx.fillText("🪙 use your mouse or finger", width / 2, height / 2 + 22);
+    ctx.font = `500 ${Math.min(14, width / 28)}px Inter, sans-serif`;
+    ctx.fillStyle = "rgba(11,15,16,.7)";
+    ctx.fillText("Use your mouse or finger", width / 2, height / 2 + 22);
   }, [done, label]);
 
   function pos(e: React.PointerEvent) {

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { partners } from "../data/partners";
 import AccessForm from "../components/AccessForm";
+import { Sparkle } from "../components/Logo";
 
 const stats = [
   { value: "-84%", label: "avg. discount in alpha" },
@@ -51,28 +52,25 @@ export default function Landing() {
     <>
       {/* HERO */}
       <section className="hero">
-        <div className="glow glow-a" />
-        <div className="glow glow-b" />
         <div className="hero-inner">
           <div className="badges">
-            <span className="badge badge-beta">BETA</span>
-            <span className="badge">🦄 Backed by Andreessen Horowitz <em>(seed stage only)</em></span>
+            <span className="badge badge-beta">Beta</span>
+            <span className="badge">Backed by Andreessen Horowitz <em>(seed stage only)</em></span>
           </div>
           <h1>
-            Deals so good, <br />
-            <span className="grad">an AI had to find them.</span>
+            The deals that never <span className="grad">get posted.</span>
           </h1>
           <p className="lede">
-            Hagglr is the world's first <strong>agentic deal engine</strong>. We partner with hotels,
-            airlines and rentals to rescue their unsold inventory, then our AI vibe-matches it to you
-            and haggles it down to prices that feel illegal.
+            Shady Bid is an invite-only <strong>agentic deal engine</strong>. Hotels, airlines and rentals
+            quietly hand us the inventory they can't sell. Our AI matches it to your vibe and bids it down
+            to prices that feel slightly illegal.
           </p>
           <div className="hero-ctas">
-            <Link to="/#apply" className="btn btn-lg">Request beta access →</Link>
+            <Link to="/#apply" className="btn btn-lg">Request an invite</Link>
             <Link to="/#how" className="btn btn-ghost btn-lg">How it works</Link>
           </div>
           <p className="fineprint">
-            🚧 The app is in private beta and coming soon. We're accepting our <strong>first beta testers</strong> right now.
+            The app is in private beta and coming soon. Invites go out in small batches, and we're letting in our <strong>first testers</strong> now.
           </p>
 
           <div className="deal-ticker">
@@ -100,17 +98,18 @@ export default function Landing() {
       {/* SCRATCH TEASER */}
       <section className="section scratch-teaser">
         <div className="card teaser-card">
-          <div className="teaser-foil">🪙<span>SCRATCH</span></div>
+          <div className="teaser-foil"><Sparkle size={56} color="#0B0F10" /><span>SCRATCH</span></div>
           <div>
-            <p className="eyebrow">New · Deal of the Day</p>
-            <h2>One scratch-off. Every day. <span className="grad">Up to -99%.</span></h2>
+            <p className="eyebrow"><Sparkle size={12} /> New: deal of the day</p>
+            <h2>One scratch-off a day. <span className="grad">Up to 99% off.</span></h2>
             <p className="section-lede">Today's card is live. Scratch it, and you've got 15 minutes to claim before it goes to the next best vibe match.</p>
-            <Link to="/deals" className="btn btn-lg">Scratch today's card →</Link>
+            <Link to="/deals" className="btn btn-lg">Scratch today's card</Link>
           </div>
         </div>
       </section>
 
       {/* HOW */}
+      <div className="band-mist">
       <section id="how" className="section">
         <p className="eyebrow">How it works</p>
         <h2>Too much inventory. Not enough vibes. <span className="grad">We fixed it.</span></h2>
@@ -129,11 +128,12 @@ export default function Landing() {
           ))}
         </div>
       </section>
+      </div>
 
       {/* PARTNERS */}
       <section id="partners" className="section">
         <p className="eyebrow">Launch partners</p>
-        <h2>Brands already dropping deals on Hagglr</h2>
+        <h2>Brands already dropping deals on Shady Bid</h2>
         <p className="section-lede">
           These partners list surplus inventory exclusively with us to reach hyper-targeted audiences.
           Tap one to see what they're offering beta testers.
@@ -165,10 +165,10 @@ export default function Landing() {
             <em> spiritual</em> level.
           </p>
           <ul className="checks">
-            <li>✦ First access to deals and live auctions</li>
-            <li>✦ Founding-member pricing, locked forever</li>
-            <li>✦ Your own personal deal-negotiating agent</li>
-            <li>✦ A Discord role nobody else can get</li>
+            <li>First access to deals and live auctions</li>
+            <li>Founding-member pricing, locked forever</li>
+            <li>Your own personal deal-negotiating agent</li>
+            <li>A Discord role nobody else can get</li>
           </ul>
           <p className="fineprint">
             Your data is used only to train your personal VibeGraph™ and match you with partner deals.

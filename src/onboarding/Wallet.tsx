@@ -10,7 +10,7 @@ export default function Wallet({ cards, favorite }: { cards: WalletCard[]; favor
         <span className="wallet-count">{cards.length} card{cards.length === 1 ? "" : "s"}</span>
       </div>
       {cards.length === 0 ? (
-        <div className="wallet-empty">Empty. Haggs will ask about this.</div>
+        <div className="wallet-empty">Empty. Shady will ask about this.</div>
       ) : (
         <div className="wallet-stack" style={{ height: 96 + (sorted.length - 1) * 26 }}>
           {sorted.map((c, i) => (

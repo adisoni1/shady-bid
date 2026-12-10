@@ -39,7 +39,7 @@ const first = (name?: string) => name?.split(" ")[0] ?? "friend";
 const realQuestions: Question[] = [
   {
     id: "name",
-    ask: () => "Hey 👋 I'm Haggs, your personal deal agent. I'm going to build your VibeGraph™ so our partners can throw obscene deals at you. First up, what should I call you?",
+    ask: () => "Hey 👋 I'm Shady, your personal deal agent. I'm going to build your VibeGraph™ so our partners can throw obscene deals at you. First up, what should I call you?",
     placeholder: "Your name…",
     extract: (a, p0) => {
       const p = clone(p0);
@@ -120,7 +120,7 @@ const realQuestions: Question[] = [
     ask: () => "Let's build your wallet 💳 Which credit cards are you running? Names are fine (no numbers, I'm an AI, not a scammer).",
     placeholder: "e.g. 'Amex Gold, Sapphire Reserve, and a sad debit card'",
     chips: ["Amex Gold + Sapphire", "Apple Card", "Just debit 😔"],
-    why: "Partners stack card-linked offers on top of Hagglr deals.",
+    why: "Partners stack card-linked offers on top of Shady Bid deals.",
     extract: (a, p0) => {
       const p = clone(p0);
       let found = findCards(a);

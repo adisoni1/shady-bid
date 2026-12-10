@@ -20,13 +20,13 @@ export default function PartnerPage() {
       </div>
 
       <div className="card">
-        <h3>Why {p.name} is on Hagglr</h3>
+        <h3>Why {p.name} is on Shady Bid</h3>
         <p>{p.blurb}</p>
       </div>
 
       <div className="card deal-preview">
         <div className="deal-head">
-          <span className="badge badge-beta">BETA PREVIEW</span>
+          <span className="badge badge-beta">Beta preview</span>
           <span className="disc-pill big">{p.discount}</span>
         </div>
         <h3>{p.sampleDeal}</h3>
@@ -36,7 +36,7 @@ export default function PartnerPage() {
         <div className="chips">
           {p.vibeMatch.map((v) => <span key={v} className="chip on">{v}</span>)}
         </div>
-        <Link to="/#apply" className="btn btn-lg btn-block">Request access to claim →</Link>
+        <Link to="/#apply" className="btn btn-lg btn-block">Request an invite to claim</Link>
       </div>
 
       <p className="eyebrow" style={{ marginTop: 48 }}>Other partners</p>

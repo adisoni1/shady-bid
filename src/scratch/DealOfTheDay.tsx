@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ScratchCard from "./ScratchCard";
 import Confetti from "./Confetti";
+import { Sparkle } from "../components/Logo";
 import { dealOfTheDay, todayKey } from "../data/dailyDeals";
 
 const STORE = "hagglr.scratch";
@@ -49,11 +50,11 @@ export default function DealOfTheDay() {
     <div className="dotd">
       {party && <Confetti />}
       <div className="dotd-head">
-        <span className="badge badge-beta">DEAL OF THE DAY</span>
-        <span className="dotd-meta">🔥 {1284 + new Date().getHours() * 37} people scratched today</span>
+        <span className="badge badge-beta">Deal of the day</span>
+        <span className="dotd-meta">{1284 + new Date().getHours() * 37} people scratched today</span>
       </div>
 
-      <ScratchCard revealed={revealed} onReveal={onReveal} label="SCRATCH TO REVEAL">
+      <ScratchCard revealed={revealed} onReveal={onReveal} label="Scratch to reveal">
         <div className="dotd-prize">
           <div className="dotd-top">
             <span className="dotd-emoji">{deal.emoji}</span>
@@ -65,7 +66,7 @@ export default function DealOfTheDay() {
             <s>${deal.was.toLocaleString()}</s>
             <b>${deal.now}</b>
           </div>
-          <p className="dotd-perk">✦ {deal.perk}</p>
+          <p className="dotd-perk">{deal.perk}</p>
         </div>
       </ScratchCard>
 
@@ -73,26 +74,26 @@ export default function DealOfTheDay() {
         <div className="dotd-claim pop-in">
           {st.claimed ? (
             <div className="claimed">
-              <b>🤖 Haggs is negotiating your claim…</b>
+              <b><Sparkle size={13} /> Shady is negotiating your claim…</b>
               <p>You're <strong>#{st.queue}</strong> in the claim queue. This deal unlocks for you the moment the app launches. Keep notifications on.</p>
             </div>
           ) : expired ? (
             <div className="claimed">
-              <b>⌛ Claim window expired.</b>
+              <b>Claim window expired.</b>
               <p>Someone with a more compatible rising sign grabbed it. New scratch-off in {fmt(midnight.getTime() - now)}.</p>
             </div>
           ) : hasPersona ? (
             <>
               <button className="btn btn-lg btn-block" onClick={() => setSt((s) => ({ ...s, claimed: true, queue: 3 + Math.floor(Math.random() * 9) }))}>
-                Claim for ${deal.now} →
+                Claim for ${deal.now}
               </button>
-              <p className="fineprint center">⏳ Claim window closes in <strong className="timer">{fmt(claimLeft)}</strong></p>
+              <p className="fineprint center">Claim window closes in <strong className="timer">{fmt(claimLeft)}</strong></p>
             </>
           ) : (
             <>
-              <Link to="/onboarding" className="btn btn-lg btn-block">Build your VibeGraph™ to claim →</Link>
+              <Link to="/onboarding" className="btn btn-lg btn-block">Build your VibeGraph™ to claim</Link>
               <p className="fineprint center">
-                Partners only release this to matched profiles. ⏳ <strong className="timer">{fmt(claimLeft)}</strong> left
+                Partners only release this to matched profiles. <strong className="timer">{fmt(claimLeft)}</strong> left
               </p>
             </>
           )}

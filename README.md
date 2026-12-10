@@ -1,4 +1,4 @@
-# hagglr.ai 🦄
+# Shady Bid
 
 Fake "agentic deal engine" startup. A prank, not a real company. Every partner is made up.
 
@@ -21,4 +21,4 @@ npm run build    # static output in dist/ (deploy to Vercel/Netlify/etc.)
 - `src/pages/Admin.tsx`: hidden `/admin` page that dumps submissions + persona (same browser only)
 
 To reset the scratch-off for testing: `localStorage.removeItem('hagglr.scratch')` in the browser console.
-- Theme: CSS variables at the top of `src/index.css` (turquoise)
+- Theme: brand tokens at the top of `src/index.css` (from the Shady Bid brand guide: ink, white, signal turquoise #14CFC4; Inter Tight, Inter, JetBrains Mono). Logo in `src/components/Logo.tsx`

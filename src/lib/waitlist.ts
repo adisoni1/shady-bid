@@ -36,7 +36,7 @@ export async function submitAccessRequest(
   const all = listAccessRequests();
   all.push({ ...req, submittedAt: new Date().toISOString() });
   localStorage.setItem(KEY, JSON.stringify(all));
-  console.info("[hagglr] access request", req);
+  console.info("[shady-bid] access request", req);
   // Make the waitlist position feel exclusive but attainable.
   return { position: 37 + all.length * 3 };
 }

@@ -14,9 +14,9 @@ export default function Deals() {
           15 minutes to claim it before it goes to the next most compatible human.
         </p>
         <ul className="checks">
-          <li>✦ One free scratch-off per day</li>
-          <li>✦ Claims are matched to your VibeGraph™</li>
-          <li>✦ Full deal feed + live auctions unlock at launch</li>
+          <li>One free scratch-off per day</li>
+          <li>Claims are matched to your VibeGraph™</li>
+          <li>Full deal feed + live auctions unlock at launch</li>
         </ul>
         <div className="locked-card">
           <span>🔒</span>

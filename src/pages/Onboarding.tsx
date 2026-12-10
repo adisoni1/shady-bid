@@ -4,6 +4,7 @@ import { QUESTIONS } from "../onboarding/questions";
 import { emptyProfile, type Profile } from "../onboarding/types";
 import Avatar from "../onboarding/Avatar";
 import Wallet from "../onboarding/Wallet";
+import { Mark, Sparkle } from "../components/Logo";
 
 type Msg = { from: "agent" | "user"; text: string; notes?: string[]; why?: string };
 
@@ -98,9 +99,9 @@ export default function Onboarding() {
       {/* CHAT */}
       <div className="card chat">
         <div className="chat-head">
-          <div className="agent-avatar">H</div>
+          <div className="agent-avatar"><Mark size={30} /></div>
           <div>
-            <b>Haggs</b> <span className="agent-tag">AI deal agent</span>
+            <b>Shady</b> <span className="agent-tag">AI deal agent</span>
             <div className="agent-status"><span className="pulse-dot live" /> online · building your VibeGraph™</div>
           </div>
           <div className="progress-pill">{done ? 100 : progress}%</div>
@@ -113,10 +114,10 @@ export default function Onboarding() {
               <div className="bubble">
                 {m.from === "agent" && i === msgs.length - 1 ? <Typewriter text={m.text} /> : m.text}
               </div>
-              {m.why && <div className="msg-why">why we ask: {m.why}</div>}
+              {m.why && <div className="msg-why">Why we ask: {m.why}</div>}
               {m.notes && (
                 <div className="notes">
-                  {m.notes.map((n) => <span key={n} className="note pop-in">+ {n}</span>)}
+                  {m.notes.map((n) => <span key={n} className="note pop-in"><Sparkle size={10} /> {n}</span>)}
                 </div>
               )}
             </div>
@@ -132,7 +133,7 @@ export default function Onboarding() {
 
         {done ? (
           <div className="chat-done">
-            <Link to="/deals" className="btn btn-lg btn-block">Scratch my first deal 🪙</Link>
+            <Link to="/deals" className="btn btn-lg btn-block">Scratch my first deal</Link>
           </div>
         ) : (
           <form className="chat-input" onSubmit={onSubmit}>
@@ -147,7 +148,7 @@ export default function Onboarding() {
                 rows={1}
                 value={input}
                 disabled={busy}
-                placeholder={busy ? "Haggs is thinking…" : q?.placeholder ?? "Say anything. I understand vibes."}
+                placeholder={busy ? "Shady is thinking…" : q?.placeholder ?? "Say anything. I understand vibes."}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); answer(input); } }}
               />
@@ -160,7 +161,7 @@ export default function Onboarding() {
       {/* PERSONA */}
       <aside className="persona">
         <div className="card persona-card">
-          <p className="eyebrow">Live persona · VibeGraph™ v0.3</p>
+          <p className="eyebrow"><Sparkle size={12} /> Live persona · VibeGraph™ v0.3</p>
           <Avatar profile={profile} />
           <h2 className="persona-name">{profile.name ?? "Unknown Human"}</h2>
           <p className="persona-meta">
