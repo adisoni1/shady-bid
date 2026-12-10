@@ -2,7 +2,23 @@ import type { OutfitPiece, Profile, Slot, WalletCard } from "./types";
 
 export const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "'");
 const rx = (word: string) => new RegExp(`(^|[^a-z])${word}([^a-z]|$)`, "i");
-export const has = (s: string, ...words: string[]) => words.some((w) => rx(w).test(norm(s)));
+/** Edit distance <= 1 (insert/delete/substitute), for typo tolerance on longer words. */
+function near(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; } // swapped letters
+    else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+const fuzzy = (s: string, w: string) =>
+  w.length >= 5 && !w.includes(" ") && norm(s).split(/[^a-z']+/).some((t) => t.length >= 4 && near(t, w));
+export const has = (s: string, ...words: string[]) => words.some((w) => rx(w).test(norm(s)) || fuzzy(s, w));
 
 export const isYes = (s: string) => has(s, "yes", "yeah", "yep", "ya", "yup", "sure", "of course", "definitely", "obviously", "absolutely");
 export const isNo = (s: string) => has(s, "no", "nope", "nah", "never", "none", "not really");

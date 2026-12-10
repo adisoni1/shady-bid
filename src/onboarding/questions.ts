@@ -110,8 +110,8 @@ const realQuestions: Question[] = [
       if (has(a, "snake", "lizard", "gecko")) pets.push("🦎");
       if (pets.length) { p.family.pets = pets; notes.push(`Added pet${pets.length > 1 ? "s" : ""} ${pets.join(" ")}`); }
       if (!notes.length && isYes(a)) { p.family.partner = true; notes.push("Added family to your avatar"); }
+      if (has(a, "steve") || /friend who|roommate|always around/i.test(a)) { addTrait(p, "Has a Steve"); notes.push("Detected: a Steve"); }
       if (!notes.length) { addTrait(p, "Lone wolf"); notes.push("Solo traveler mode: on"); }
-      if (has(a, "steve")) addTrait(p, "Has a Steve");
       return { profile: p, notes };
     },
     react: (_a, p) => {
